@@ -542,14 +542,14 @@ _periodize_surface_tesselation
         _print_tess2d_info(btess, tgt);
       }
 
-      double     src_face_limits[4], tgt_face_limits[4];
+      double src_face_limits[4], tgt_face_limits[4];
 
       EG_getTopoLimits(faces[src], src_face_limits);
 
       double uv0_src[2] = {src_face_limits[0], src_face_limits[2]};
       double uv1_src[2] = {src_face_limits[1], src_face_limits[3]};
 
-      EG_getTopoLimits(faces[src], tgt_face_limits);
+      EG_getTopoLimits(faces[tgt], tgt_face_limits);
 
       double uv0_tgt[2] = {tgt_face_limits[0], tgt_face_limits[2]};
       double uv1_tgt[2] = {tgt_face_limits[1], tgt_face_limits[3]};
@@ -602,7 +602,7 @@ _periodize_surface_tesselation
 
         EG_periodicParamTUVInterpolation(2, uv0_src, uv1_src,
                                             uv0_tgt, uv1_tgt,
-                                           &btess->tess2d[src].uv[2*i_vtx], 
+                                           &btess->tess2d[src].uv[2*i_vtx],
                                            &btess->tess2d[tgt].uv[2*i_vtx]);
 
         double new_coords[3];
@@ -783,12 +783,12 @@ _periodize_surface_tesselation
 
 /*
  * Knowing the parametric coordinates limits of a topology object and its periodic topology object,
- * compute the parametric coordinates in the periodic topology given the one in the source topology.
+ * compute the parametric coordinates in the periodic topology based on those in the source topology.
  *
  * Args :
  *   dim      : dimension of the topology
- *   tuv0_src : parametric coordiante min of the topology
- *   tuv1_src : parametric coordiante max of the topology
+ *   tuv0_src : parametric coordinate min of the topology
+ *   tuv1_src : parametric coordinate max of the topology
  *   tuv0_tgt : parametric coordinate associated to tuv0_src of the periodic topology (this is not necessarily the min)
  *   tuv1_tgt : parametric coordinate associated to tuv1_src of the periodic topology (this is not necessarily the max)
  *   tuv_src  : parametric coordinate in the topology
