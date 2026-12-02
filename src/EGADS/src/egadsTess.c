@@ -574,6 +574,9 @@ _periodize_surface_tesselation
         }
       }
 
+      EG_free(btess->tess2d[tgt].xyz);
+      EG_free(btess->tess2d[tgt].uv);
+      EG_free(btess->tess2d[tgt].tris);
       EG_free(btess->tess2d[tgt].tric);
       EG_free(btess->tess2d[tgt].ptype);
       EG_free(btess->tess2d[tgt].pindex);
